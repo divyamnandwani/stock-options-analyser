@@ -1,0 +1,512 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=DM+Sans:ital,wght@0,400;0,500;1,400&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ff:'DM Sans',sans-serif;--fm:'IBM Plex Mono',monospace;--up:#1D9E75;--dn:#D85A30;--neu:#185FA5}
+.wrap{padding:1rem 0;font-family:var(--ff)}
+.tabs{display:flex;gap:3px;margin-bottom:1.5rem;border-bottom:0.5px solid var(--color-border-tertiary)}
+.tab{font-size:12px;font-weight:500;padding:7px 14px;cursor:pointer;border-radius:6px 6px 0 0;color:var(--color-text-secondary);border:none;background:none;transition:all .15s}
+.tab.active{color:var(--color-text-primary);background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-bottom:1px solid var(--color-background-secondary);margin-bottom:-1px}
+.tab:hover:not(.active){color:var(--color-text-primary)}
+.panel{display:none}.panel.active{display:block}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1rem 1.25rem}
+.mcard{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:.8rem 1rem}
+.mlabel{font-size:11px;color:var(--color-text-secondary);margin-bottom:2px;font-family:var(--fm)}
+.mval{font-size:18px;font-weight:500;font-family:var(--fm)}
+.mval.up{color:var(--up)}.mval.dn{color:var(--dn)}.mval.neu{color:var(--neu)}
+.msub{font-size:10px;color:var(--color-text-secondary);margin-top:3px;line-height:1.4}
+.sect{font-size:10px;font-weight:500;letter-spacing:.07em;color:var(--color-text-secondary);margin-bottom:10px;text-transform:uppercase}
+.row{display:flex;justify-content:space-between;align-items:flex-start;padding:7px 0;border-bottom:0.5px solid var(--color-border-tertiary);gap:8px}
+.row:last-child{border:none}
+.row .k{font-size:12px;color:var(--color-text-secondary);flex:1}
+.row .kdesc{font-size:10px;color:var(--color-text-secondary);opacity:.7;font-style:italic;margin-top:1px}
+.row .v{font-size:12px;font-weight:500;font-family:var(--fm);white-space:nowrap}
+.slabel{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:3px}
+.slabel span:first-child{font-size:11px;color:var(--color-text-secondary);font-family:var(--fm)}
+.slabel span:last-child{font-size:11px;font-weight:500;font-family:var(--fm);color:var(--color-text-primary)}
+.sdesc{font-size:10px;color:var(--color-text-secondary);margin-bottom:4px;line-height:1.4;font-style:italic}
+input[type=range]{width:100%;margin:2px 0 8px}
+select{font-size:12px;padding:5px 8px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:var(--color-background-primary);color:var(--color-text-primary);width:100%;font-family:var(--ff);margin-bottom:8px}
+.greek-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:10px}
+.gcard{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:.65rem .5rem;text-align:center}
+.gsym{font-size:16px;font-weight:500;font-family:serif;color:var(--color-text-secondary)}
+.gname{font-size:10px;color:var(--color-text-secondary);margin:1px 0 3px;font-family:var(--fm)}
+.gval{font-size:13px;font-weight:500;font-family:var(--fm);margin-bottom:3px}
+.gdesc{font-size:9px;color:var(--color-text-secondary);line-height:1.4;font-style:italic}
+.divider{height:0.5px;background:var(--color-border-tertiary);margin:1rem 0}
+.tooltip-box{background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:.6rem .85rem;margin-bottom:10px}
+.tooltip-box .title{font-size:11px;font-weight:500;color:var(--color-text-primary);margin-bottom:3px}
+.tooltip-box .body{font-size:11px;color:var(--color-text-secondary);line-height:1.6}
+.formula-row{display:flex;align-items:flex-start;padding:6px 0;border-bottom:0.5px solid var(--color-border-tertiary);gap:8px}
+.formula-row:last-child{border:none}
+.formula-row .step{font-size:10px;font-weight:500;font-family:var(--fm);color:var(--color-text-secondary);min-width:50px}
+.formula-row .expr{font-size:11px;font-family:var(--fm);color:var(--color-text-primary);flex:1}
+.formula-row .result{font-size:11px;font-weight:500;font-family:var(--fm);white-space:nowrap}
+.formula-row .explain{font-size:10px;color:var(--color-text-secondary);font-style:italic;margin-top:2px}
+.badge{display:inline-block;font-size:10px;padding:2px 7px;border-radius:4px;font-weight:500;font-family:var(--fm)}
+.badge.itm{background:#E1F5EE;color:#0F6E56}
+.badge.otm{background:#FAECE7;color:#993C1D}
+.badge.atm{background:#E6F1FB;color:#185FA5}
+.sendbtn{font-size:12px;padding:6px 12px;cursor:pointer;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:none;color:var(--color-text-primary);margin-top:10px}
+.sendbtn:hover{background:var(--color-background-secondary)}
+.chart-wrap{position:relative;width:100%;height:240px;margin-top:10px}
+.legend{display:flex;gap:12px;font-size:11px;color:var(--color-text-secondary);margin-bottom:6px;flex-wrap:wrap}
+.legend span{display:flex;align-items:center;gap:4px}
+.legend .dot{width:8px;height:8px;border-radius:2px}
+.info-pill{display:inline-flex;align-items:center;gap:5px;background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:20px;padding:3px 10px;font-size:10px;color:var(--color-text-secondary);margin:2px}
+.section-head{font-size:13px;font-weight:500;color:var(--color-text-primary);margin-bottom:8px}
+</style>
+
+<div class="wrap">
+<div class="tabs">
+  <button class="tab active" onclick="switchTab('options')">Options Pricer</button>
+  <button class="tab" onclick="switchTab('futures')">Futures & Forwards</button>
+  <button class="tab" onclick="switchTab('payoff')">Payoff Diagram</button>
+  <button class="tab" onclick="switchTab('arbitrage')">Arbitrage Check</button>
+</div>
+
+<!-- OPTIONS PRICER -->
+<div id="tab-options" class="panel active">
+  <div class="grid2">
+    <div>
+      <div class="card" style="margin-bottom:12px">
+        <div class="sect">Input Parameters</div>
+        <div class="slabel"><span>S — Spot Price (current stock price) ₹</span><span id="S-out">₹100</span></div>
+        <div class="sdesc">The price at which the stock is trading right now in the market.</div>
+        <input type="range" id="S" min="50" max="500" value="100" step="1" oninput="updateOptions()">
+
+        <div class="slabel"><span>K — Strike Price (exercise price) ₹</span><span id="K-out">₹100</span></div>
+        <div class="sdesc">The agreed price at which you can buy (call) or sell (put) the stock if you exercise the option.</div>
+        <input type="range" id="K" min="50" max="500" value="100" step="1" oninput="updateOptions()">
+
+        <div class="slabel"><span>T — Time to Expiry (days)</span><span id="T-out">30</span></div>
+        <div class="sdesc">How many days remain until the option expires and becomes worthless if not exercised.</div>
+        <input type="range" id="T" min="1" max="365" value="30" step="1" oninput="updateOptions()">
+
+        <div class="slabel"><span>σ — Volatility (how wild the stock moves) %</span><span id="vol-out">20%</span></div>
+        <div class="sdesc">Annualised standard deviation of stock returns. Higher = more uncertain = options cost more.</div>
+        <input type="range" id="vol" min="5" max="100" value="20" step="1" oninput="updateOptions()">
+
+        <div class="slabel"><span>r — Risk-free Rate (e.g. govt bond yield) %</span><span id="rfr-out">6%</span></div>
+        <div class="sdesc">The return you'd earn risk-free (like an RBI bond). Used to discount future cash flows to today's value.</div>
+        <input type="range" id="rfr" min="1" max="15" value="6" step="0.5" oninput="updateOptions()">
+
+        <div class="slabel"><span>Option Type</span><span></span></div>
+        <div class="sdesc">Call = right to BUY the stock. Put = right to SELL the stock. Neither obligates you.</div>
+        <select id="opttype" onchange="updateOptions()">
+          <option value="call">Call Option (right to buy)</option>
+          <option value="put">Put Option (right to sell)</option>
+        </select>
+      </div>
+    </div>
+
+    <div>
+      <div class="grid2">
+        <div class="mcard"><div class="mlabel">BS Option Price</div><div class="mval neu" id="bs-price">₹—</div><div class="msub">What the option is theoretically worth today (Black-Scholes)</div></div>
+        <div class="mcard"><div class="mlabel">Intrinsic Value</div><div class="mval" id="intrinsic">₹—</div><div class="msub">Value if exercised right now: max(S−K, 0) for call</div></div>
+        <div class="mcard"><div class="mlabel">Time Value</div><div class="mval" id="time-val">₹—</div><div class="msub">Extra premium for time remaining — decays to zero at expiry</div></div>
+        <div class="mcard"><div class="mlabel">Moneyness</div><div class="mval" id="moneyness" style="font-size:13px">—</div><div class="msub">ITM = profitable now · ATM = breakeven · OTM = not yet</div></div>
+      </div>
+
+      <div class="card" style="margin-top:12px">
+        <div class="sect">The Greeks — Sensitivity Measures</div>
+        <div class="tooltip-box">
+          <div class="title">What are Greeks?</div>
+          <div class="body">Greeks measure how sensitive the option price is to changes in different factors. Traders use them to understand risk and hedge positions.</div>
+        </div>
+        <div class="greek-grid">
+          <div class="gcard"><div class="gsym">Δ</div><div class="gname">Delta</div><div class="gval" id="g-delta">—</div><div class="gdesc">₹ change in option per ₹1 rise in stock price</div></div>
+          <div class="gcard"><div class="gsym">Γ</div><div class="gname">Gamma</div><div class="gval" id="g-gamma">—</div><div class="gdesc">Rate at which Delta itself changes — curvature risk</div></div>
+          <div class="gcard"><div class="gsym">Θ</div><div class="gname">Theta</div><div class="gval" id="g-theta">—</div><div class="gdesc">₹ lost per day from time passing (time decay)</div></div>
+          <div class="gcard"><div class="gsym">ν</div><div class="gname">Vega</div><div class="gval" id="g-vega">—</div><div class="gdesc">₹ change per 1% rise in volatility</div></div>
+          <div class="gcard"><div class="gsym">ρ</div><div class="gname">Rho</div><div class="gval" id="g-rho">—</div><div class="gdesc">₹ change per 1% rise in interest rate</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="sect">Black-Scholes Formula — Step by Step</div>
+    <div class="tooltip-box">
+      <div class="title">What is the Black-Scholes Model?</div>
+      <div class="body">A mathematical formula (1973, Nobel Prize) that prices a European option by assuming stock prices follow a log-normal random walk. It takes your 5 inputs and outputs a fair option price. The key intermediate values are d₁ and d₂ — think of them as "how far in-the-money are we, adjusted for time and risk."</div>
+    </div>
+    <div id="bs-steps"></div>
+  </div>
+  <button class="sendbtn" onclick="sendPrompt('Explain delta hedging using the current option parameters')">Explain delta hedging ↗</button>
+</div>
+
+<!-- FUTURES & FORWARDS -->
+<div id="tab-futures" class="panel">
+  <div class="tooltip-box" style="margin-bottom:12px">
+    <div class="title">Futures vs Forwards — what's the difference?</div>
+    <div class="body">Both are agreements to buy/sell an asset at a future date at a fixed price. <b>Forwards</b> are private OTC contracts. <b>Futures</b> are standardised, exchange-traded, and marked-to-market daily. The <b>fair futures price</b> is derived from the spot price using the cost-of-carry model below.</div>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <div class="sect">Input Parameters</div>
+      <div class="slabel"><span>S₀ — Spot Price today ₹</span><span id="fS-out">₹1,000</span></div>
+      <div class="sdesc">Current market price of the underlying asset (stock, commodity, index).</div>
+      <input type="range" id="fS" min="100" max="5000" value="1000" step="10" oninput="updateFutures()">
+
+      <div class="slabel"><span>r — Risk-free Rate %</span><span id="fr-out">6%</span></div>
+      <div class="sdesc">The cost of borrowing money to finance holding the asset. Higher rate → higher futures price.</div>
+      <input type="range" id="fr" min="1" max="15" value="6" step="0.25" oninput="updateFutures()">
+
+      <div class="slabel"><span>T — Time to Maturity (months)</span><span id="fT-out">3 months</span></div>
+      <div class="sdesc">How far out is the futures contract? Longer time = greater carrying cost = higher fair price.</div>
+      <input type="range" id="fT" min="1" max="24" value="3" step="1" oninput="updateFutures()">
+
+      <div class="slabel"><span>q — Dividend / Convenience Yield %</span><span id="fq-out">0%</span></div>
+      <div class="sdesc">For stocks: dividend yield (reduces futures price). For commodities: convenience yield = benefit of holding the physical asset.</div>
+      <input type="range" id="fq" min="0" max="10" value="0" step="0.25" oninput="updateFutures()">
+
+      <div class="slabel"><span>u — Storage Cost %</span><span id="fu-out">0%</span></div>
+      <div class="sdesc">Cost to physically store the asset (relevant for oil, gold, wheat). Increases the futures price.</div>
+      <input type="range" id="fu" min="0" max="5" value="0" step="0.1" oninput="updateFutures()">
+    </div>
+    <div>
+      <div class="card">
+        <div class="sect">Fair Forward/Futures Price</div>
+        <div style="text-align:center;padding:.75rem 0 1rem">
+          <div style="font-size:11px;font-family:var(--fm);color:var(--color-text-secondary);margin-bottom:4px">F = S₀ · e^(r + u − q) · T</div>
+          <div style="font-size:30px;font-weight:500;font-family:var(--fm);color:var(--neu)" id="f-price">₹—</div>
+          <div style="font-size:10px;color:var(--color-text-secondary);margin-top:4px">This is what the futures contract should theoretically trade at</div>
+        </div>
+        <div class="divider"></div>
+        <div class="row"><div><div class="k">Spot Price (S₀)</div><div class="kdesc">What you'd pay to buy the asset right now</div></div><span class="v" id="f-spot">—</span></div>
+        <div class="row"><div><div class="k">Forward Premium</div><div class="kdesc">How much more the futures costs vs spot (the carry cost)</div></div><span class="v" id="f-premium">—</span></div>
+        <div class="row"><div><div class="k">Cost of Carry</div><div class="kdesc">Net annual cost: r + storage − dividend</div></div><span class="v" id="f-coc">—</span></div>
+        <div class="row"><div><div class="k">Market Structure</div><div class="kdesc">Contango = futures > spot (normal). Backwardation = futures < spot</div></div><span class="v" id="f-contango">—</span></div>
+      </div>
+      <div class="card" style="margin-top:12px">
+        <div class="sect">Basis Risk Check</div>
+        <div class="slabel"><span>Actual Futures Price in market ₹</span><span id="fActual-out">₹1,020</span></div>
+        <div class="sdesc">Enter what the futures is actually trading at — we'll check if it's mispriced vs fair value.</div>
+        <input type="range" id="fActual" min="100" max="5500" value="1020" step="5" oninput="updateFutures()">
+        <div class="divider"></div>
+        <div class="row"><div><div class="k">Basis = Spot − Actual Futures</div><div class="kdesc">Converges to zero at expiry (basis risk)</div></div><span class="v" id="f-basisCalc">—</span></div>
+        <div class="row"><div><div class="k">Mispricing vs Fair Value</div><div class="kdesc">Positive = overpriced, negative = underpriced</div></div><span class="v" id="f-mispricing">—</span></div>
+        <div class="row"><div><div class="k">Arbitrage Signal</div><div class="kdesc">Can you lock in riskless profit?</div></div><span class="v" id="f-arb">—</span></div>
+      </div>
+    </div>
+  </div>
+  <button class="sendbtn" onclick="sendPrompt('Explain contango and normal backwardation with examples')">Explain contango vs backwardation ↗</button>
+</div>
+
+<!-- PAYOFF DIAGRAM -->
+<div id="tab-payoff" class="panel">
+  <div class="tooltip-box" style="margin-bottom:12px">
+    <div class="title">What is a Payoff Diagram?</div>
+    <div class="body">A payoff diagram shows your profit or loss at expiry for every possible stock price. Green bars = profit, red bars = loss. The point where you break even (P&L = 0) is called the <b>breakeven price</b>. Use this to visualise your risk before entering a trade.</div>
+  </div>
+  <div class="grid2" style="margin-bottom:12px">
+    <div class="card">
+      <div class="sect">Strategy Builder</div>
+      <div class="slabel"><span>Strategy</span><span></span></div>
+      <div class="sdesc">Each strategy reflects a different market view — bullish, bearish, or neutral with high/low volatility.</div>
+      <select id="strategy" onchange="updatePayoff()">
+        <option value="long_call">Long Call — Bullish, unlimited upside</option>
+        <option value="long_put">Long Put — Bearish, limited downside</option>
+        <option value="short_call">Short Call — Bearish/Neutral, collect premium</option>
+        <option value="short_put">Short Put — Bullish/Neutral, collect premium</option>
+        <option value="bull_spread">Bull Call Spread — Mildly bullish, capped profit</option>
+        <option value="bear_spread">Bear Put Spread — Mildly bearish, capped profit</option>
+        <option value="straddle">Long Straddle — Expecting big move either way</option>
+        <option value="strangle">Long Strangle — Big move, cheaper than straddle</option>
+      </select>
+
+      <div class="slabel"><span>K₁ — Lower Strike Price ₹</span><span id="pK1-out">₹100</span></div>
+      <div class="sdesc">The first (or only) strike price of the strategy.</div>
+      <input type="range" id="pK1" min="50" max="300" value="100" step="5" oninput="updatePayoff()">
+
+      <div id="k2-wrap">
+        <div class="slabel"><span>K₂ — Upper Strike Price ₹ (spreads/strangle)</span><span id="pK2-out">₹120</span></div>
+        <div class="sdesc">Second strike used in spread and strangle strategies to cap the risk/reward.</div>
+        <input type="range" id="pK2" min="50" max="350" value="120" step="5" oninput="updatePayoff()">
+      </div>
+
+      <div class="slabel"><span>Premium Paid ₹</span><span id="pPrem-out">₹5</span></div>
+      <div class="sdesc">The upfront cost of buying the option(s). This is your maximum loss on long strategies.</div>
+      <input type="range" id="pPrem" min="1" max="30" value="5" step="0.5" oninput="updatePayoff()">
+    </div>
+    <div class="card">
+      <div class="sect">Strategy Summary</div>
+      <div id="strategy-info"></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="legend"><span><span class="dot" style="background:#1D9E75"></span>Profit zone</span><span><span class="dot" style="background:#D85A30"></span>Loss zone</span></div>
+    <div class="chart-wrap"><canvas id="payoffChart"></canvas></div>
+  </div>
+  <button class="sendbtn" onclick="sendPrompt('What is the ideal market condition for a straddle strategy?')">When to use a straddle? ↗</button>
+</div>
+
+<!-- ARBITRAGE -->
+<div id="tab-arbitrage" class="panel">
+  <div class="tooltip-box" style="margin-bottom:12px">
+    <div class="title">What is Put-Call Parity?</div>
+    <div class="body">A fundamental no-arbitrage relationship: <b>C − P = S − Ke^(−rT)</b>. A call minus a put on the same stock, strike, and expiry must equal the stock price minus the discounted strike. If this breaks, you can make <b>riskless profit</b> — which the market quickly corrects. Move the sliders to intentionally misprice the options and see the arbitrage strategy appear.</div>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <div class="sect">Market Prices</div>
+      <div class="slabel"><span>S — Spot Price ₹</span><span id="aS-out">₹100</span></div>
+      <div class="sdesc">Current stock price in the market.</div>
+      <input type="range" id="aS" min="50" max="300" value="100" step="1" oninput="updateArb()">
+
+      <div class="slabel"><span>K — Strike Price ₹</span><span id="aK-out">₹100</span></div>
+      <div class="sdesc">Both the call and put must have the same strike for parity to apply.</div>
+      <input type="range" id="aK" min="50" max="300" value="100" step="1" oninput="updateArb()">
+
+      <div class="slabel"><span>C — Call Option Price ₹</span><span id="aC-out">₹8</span></div>
+      <div class="sdesc">Market price of the call option. Try making this very high to create overpricing.</div>
+      <input type="range" id="aC" min="0" max="50" value="8" step="0.5" oninput="updateArb()">
+
+      <div class="slabel"><span>P — Put Option Price ₹</span><span id="aP-out">₹6</span></div>
+      <div class="sdesc">Market price of the put option. Try making this very low to trigger arbitrage.</div>
+      <input type="range" id="aP" min="0" max="50" value="6" step="0.5" oninput="updateArb()">
+
+      <div class="slabel"><span>r — Risk-free Rate %</span><span id="aR-out">6%</span></div>
+      <input type="range" id="aR" min="1" max="15" value="6" step="0.25" oninput="updateArb()">
+
+      <div class="slabel"><span>T — Days to Expiry</span><span id="aT-out">30 days</span></div>
+      <input type="range" id="aT" min="1" max="365" value="30" step="1" oninput="updateArb()">
+    </div>
+    <div>
+      <div class="card">
+        <div class="sect">Parity Test: C − P vs S − Ke^(−rT)</div>
+        <div style="display:flex;gap:10px;padding:.5rem 0 1rem">
+          <div style="flex:1;text-align:center;padding:.75rem;background:var(--color-background-secondary);border-radius:var(--border-radius-md)">
+            <div style="font-size:10px;font-family:var(--fm);color:var(--color-text-secondary);margin-bottom:4px">LHS = C − P</div>
+            <div style="font-size:22px;font-weight:500;font-family:var(--fm)" id="arb-lhs">—</div>
+            <div style="font-size:9px;color:var(--color-text-secondary);margin-top:3px">Call price minus put price</div>
+          </div>
+          <div style="display:flex;align-items:center;font-size:18px;color:var(--color-text-secondary)">=?</div>
+          <div style="flex:1;text-align:center;padding:.75rem;background:var(--color-background-secondary);border-radius:var(--border-radius-md)">
+            <div style="font-size:10px;font-family:var(--fm);color:var(--color-text-secondary);margin-bottom:4px">RHS = S − Ke^−rT</div>
+            <div style="font-size:22px;font-weight:500;font-family:var(--fm)" id="arb-rhs">—</div>
+            <div style="font-size:9px;color:var(--color-text-secondary);margin-top:3px">Stock minus discounted strike</div>
+          </div>
+        </div>
+        <div style="padding:12px;border-radius:var(--border-radius-md)" id="arb-verdict-box">
+          <div style="font-size:13px;font-weight:500" id="arb-verdict">—</div>
+          <div style="font-size:11px;color:var(--color-text-secondary);margin-top:4px" id="arb-profit">—</div>
+        </div>
+      </div>
+      <div class="card" style="margin-top:12px">
+        <div class="sect">Arbitrage Strategy (if mispriced)</div>
+        <div id="arb-strategy" style="font-size:12px;line-height:1.8;color:var(--color-text-secondary)">Move sliders to intentionally misprice options and the exploit strategy will appear here.</div>
+      </div>
+      <div class="card" style="margin-top:12px">
+        <div class="sect">Boundary Conditions</div>
+        <div style="font-size:10px;color:var(--color-text-secondary);margin-bottom:8px;font-style:italic">Basic no-arbitrage rules every option price must satisfy</div>
+        <div id="bounds-check"></div>
+      </div>
+    </div>
+  </div>
+  <button class="sendbtn" onclick="sendPrompt('Explain how to exploit a put-call parity violation step by step')">Exploit arbitrage walkthrough ↗</button>
+</div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+function switchTab(n){
+  const names=['options','futures','payoff','arbitrage'];
+  document.querySelectorAll('.tab').forEach((t,i)=>t.classList.toggle('active',names[i]===n));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('tab-'+n).classList.add('active');
+  if(n==='payoff')setTimeout(updatePayoff,50);
+}
+function erf(x){const a1=0.254829592,a2=-0.284496736,a3=1.421413741,a4=-1.453152027,a5=1.061405429,p=0.3275911;const sign=x<0?-1:1;x=Math.abs(x);const t=1/(1+p*x);const y=1-(((((a5*t+a4)*t)+a3)*t+a2)*t+a1)*t*Math.exp(-x*x);return sign*y;}
+function normCDF(x){return 0.5*(1+erf(x/Math.sqrt(2)))}
+function normPDF(x){return Math.exp(-0.5*x*x)/Math.sqrt(2*Math.PI)}
+function blackScholes(S,K,T,r,sigma,type){
+  if(T<=0)return{price:Math.max(0,type==='call'?S-K:K-S),d1:0,d2:0};
+  const d1=(Math.log(S/K)+(r+0.5*sigma*sigma)*T)/(sigma*Math.sqrt(T));
+  const d2=d1-sigma*Math.sqrt(T);
+  let price=type==='call'?S*normCDF(d1)-K*Math.exp(-r*T)*normCDF(d2):K*Math.exp(-r*T)*normCDF(-d2)-S*normCDF(-d1);
+  return{price,d1,d2};
+}
+function greeks(S,K,T,r,sigma,type){
+  if(T<=0)return{delta:type==='call'?1:0,gamma:0,theta:0,vega:0,rho:0,d1:0,d2:0};
+  const{d1,d2}=blackScholes(S,K,T,r,sigma,type);
+  const nd1=normPDF(d1);
+  const delta=type==='call'?normCDF(d1):normCDF(d1)-1;
+  const gamma=nd1/(S*sigma*Math.sqrt(T));
+  const theta=type==='call'?(-S*nd1*sigma/(2*Math.sqrt(T))-r*K*Math.exp(-r*T)*normCDF(d2))/365:(-S*nd1*sigma/(2*Math.sqrt(T))+r*K*Math.exp(-r*T)*normCDF(-d2))/365;
+  const vega=S*nd1*Math.sqrt(T)/100;
+  const rho=type==='call'?K*T*Math.exp(-r*T)*normCDF(d2)/100:-K*T*Math.exp(-r*T)*normCDF(-d2)/100;
+  return{delta,gamma,theta,vega,rho,d1,d2};
+}
+function updateOptions(){
+  const S=+document.getElementById('S').value,K=+document.getElementById('K').value;
+  const T_d=+document.getElementById('T').value,sig=+document.getElementById('vol').value/100;
+  const r=+document.getElementById('rfr').value/100,type=document.getElementById('opttype').value,T=T_d/365;
+  document.getElementById('S-out').textContent='₹'+S;
+  document.getElementById('K-out').textContent='₹'+K;
+  document.getElementById('T-out').textContent=T_d+' days';
+  document.getElementById('vol-out').textContent=(sig*100).toFixed(0)+'%';
+  document.getElementById('rfr-out').textContent=(r*100).toFixed(1)+'%';
+  const{price,d1,d2}=blackScholes(S,K,T,r,sig,type);
+  const g=greeks(S,K,T,r,sig,type);
+  const intrinsic=Math.max(0,type==='call'?S-K:K-S);
+  const timeVal=Math.max(0,price-intrinsic);
+  const mono=S===K?'At the Money (ATM)':type==='call'?(S>K?'In the Money (ITM)':'Out of the Money (OTM)'):(S<K?'In the Money (ITM)':'Out of the Money (OTM)');
+  const monoColor=mono.includes('In')?'var(--up)':mono.includes('Out')?'var(--dn)':'var(--neu)';
+  document.getElementById('bs-price').textContent='₹'+price.toFixed(2);
+  document.getElementById('intrinsic').textContent='₹'+intrinsic.toFixed(2);
+  document.getElementById('time-val').textContent='₹'+timeVal.toFixed(2);
+  document.getElementById('moneyness').style.color=monoColor;
+  document.getElementById('moneyness').textContent=mono;
+  document.getElementById('g-delta').textContent=g.delta.toFixed(4);
+  document.getElementById('g-gamma').textContent=g.gamma.toFixed(4);
+  document.getElementById('g-theta').textContent=g.theta.toFixed(4);
+  document.getElementById('g-vega').textContent=g.vega.toFixed(4);
+  document.getElementById('g-rho').textContent=g.rho.toFixed(4);
+  const disK=(K*Math.exp(-r*T)).toFixed(2);
+  const Nd1=normCDF(d1).toFixed(4),Nd2=normCDF(d2).toFixed(4);
+  document.getElementById('bs-steps').innerHTML=`
+  <div class="formula-row"><span class="step">Step 1</span><div style="flex:1"><div class="expr">d₁ = [ln(S/K) + (r + σ²/2)·T] / σ√T</div><div class="explain">How many standard deviations the option is in-the-money, adjusted for drift and time</div></div><span class="result" style="color:var(--neu)">${(+d1).toFixed(4)}</span></div>
+  <div class="formula-row"><span class="step">Step 2</span><div style="flex:1"><div class="expr">d₂ = d₁ − σ√T</div><div class="explain">d₁ shifted back by one volatility unit — used for risk-neutral probability</div></div><span class="result" style="color:var(--neu)">${(+d2).toFixed(4)}</span></div>
+  <div class="formula-row"><span class="step">Step 3</span><div style="flex:1"><div class="expr">N(d₁) — probability stock stays above K weighted by stock price</div><div class="explain">From the standard normal table. Close to 1 = deep ITM, close to 0 = deep OTM</div></div><span class="result">${Nd1}</span></div>
+  <div class="formula-row"><span class="step">Step 4</span><div style="flex:1"><div class="expr">N(d₂) — risk-neutral probability of finishing in-the-money</div><div class="explain">The chance the option expires with value, in a risk-neutral world</div></div><span class="result">${Nd2}</span></div>
+  <div class="formula-row"><span class="step">Step 5</span><div style="flex:1"><div class="expr">Ke^(−rT) = discounted strike = ₹${disK}</div><div class="explain">What you'd need to invest today at the risk-free rate to have ₹K at expiry</div></div><span class="result">₹${disK}</span></div>
+  <div class="formula-row"><span class="step">Step 6</span><div style="flex:1"><div class="expr">${type==='call'?'C = S·N(d₁) − Ke^(−rT)·N(d₂)':'P = Ke^(−rT)·N(−d₂) − S·N(−d₁)'}</div><div class="explain">${type==='call'?'Expected stock value if ITM minus expected cost — both discounted':'Expected payout if stock stays below K minus what you give up'}</div></div><span class="result" style="color:var(--neu);font-size:13px">₹${price.toFixed(2)}</span></div>`;
+}
+function updateFutures(){
+  const S=+document.getElementById('fS').value,r=+document.getElementById('fr').value/100;
+  const T_mo=+document.getElementById('fT').value,q=+document.getElementById('fq').value/100;
+  const u=+document.getElementById('fu').value/100,actual=+document.getElementById('fActual').value,T=T_mo/12;
+  document.getElementById('fS-out').textContent='₹'+S.toLocaleString('en-IN');
+  document.getElementById('fr-out').textContent=(r*100).toFixed(2)+'%';
+  document.getElementById('fT-out').textContent=T_mo+' months';
+  document.getElementById('fq-out').textContent=(q*100).toFixed(2)+'%';
+  document.getElementById('fu-out').textContent=(u*100).toFixed(1)+'%';
+  document.getElementById('fActual-out').textContent='₹'+actual.toLocaleString('en-IN');
+  const F=S*Math.exp((r+u-q)*T);
+  const premium=F-S;const coc=(r+u-q)*100;const basis=S-actual;const mispricing=actual-F;
+  document.getElementById('f-price').textContent='₹'+F.toFixed(2);
+  document.getElementById('f-spot').textContent='₹'+S.toLocaleString('en-IN');
+  document.getElementById('f-premium').textContent=(premium>=0?'+':'')+'₹'+premium.toFixed(2);
+  document.getElementById('f-coc').textContent=coc.toFixed(2)+'% p.a.';
+  document.getElementById('f-contango').textContent=F>S?'Contango (F > S)':'Normal Backwardation (F < S)';
+  document.getElementById('f-basisCalc').textContent='₹'+basis.toFixed(2);
+  document.getElementById('f-mispricing').textContent=(mispricing>=0?'+':'')+'₹'+mispricing.toFixed(2);
+  const arbEl=document.getElementById('f-arb');
+  const hasArb=Math.abs(mispricing)>0.5;
+  arbEl.textContent=hasArb?(mispricing>0?'Cash-and-carry arb possible':'Reverse carry arb possible'):'No arb — fairly priced';
+  arbEl.style.color=hasArb?'var(--dn)':'var(--up)';
+}
+let payoffChart=null;
+function calcPayoff(s,spot,K1,K2,prem){
+  switch(s){
+    case'long_call':return Math.max(0,spot-K1)-prem;
+    case'long_put':return Math.max(0,K1-spot)-prem;
+    case'short_call':return -Math.max(0,spot-K1)+prem;
+    case'short_put':return -Math.max(0,K1-spot)+prem;
+    case'bull_spread':return Math.max(0,spot-K1)-Math.max(0,spot-K2)-prem;
+    case'bear_spread':return Math.max(0,K2-spot)-Math.max(0,K1-spot)-prem;
+    case'straddle':return Math.max(0,spot-K1)+Math.max(0,K1-spot)-prem*2;
+    case'strangle':return Math.max(0,spot-K2)+Math.max(0,K1-spot)-prem*2;
+    default:return 0;
+  }
+}
+function updatePayoff(){
+  const strat=document.getElementById('strategy').value;
+  const K1=+document.getElementById('pK1').value,K2=+document.getElementById('pK2').value,prem=+document.getElementById('pPrem').value;
+  document.getElementById('pK1-out').textContent='₹'+K1;
+  document.getElementById('pK2-out').textContent='₹'+K2;
+  document.getElementById('pPrem-out').textContent='₹'+prem.toFixed(1);
+  const useK2=['bull_spread','bear_spread','strangle'].includes(strat);
+  document.getElementById('k2-wrap').style.opacity=useK2?'1':'0.35';
+  const spots=[],payoffs=[];
+  for(let s=K1*0.5;s<=K1*1.6;s+=K1*0.02){spots.push(+s.toFixed(1));payoffs.push(+calcPayoff(strat,s,K1,K2,prem).toFixed(2));}
+  const maxP=Math.max(...payoffs),minP=Math.min(...payoffs);
+  const BEPs=[];
+  for(let i=0;i<payoffs.length-1;i++){
+    if((payoffs[i]<=0&&payoffs[i+1]>=0)||(payoffs[i]>=0&&payoffs[i+1]<=0)){
+      const be=spots[i]+(0-payoffs[i])*(spots[i+1]-spots[i])/(payoffs[i+1]-payoffs[i]);
+      BEPs.push('₹'+be.toFixed(0));
+    }
+  }
+  const info={
+    long_call:{name:'Long Call',view:'Bullish — expecting stock to rise',risk:'Limited to premium paid',reward:'Unlimited as stock rises'},
+    long_put:{name:'Long Put',view:'Bearish — expecting stock to fall',risk:'Limited to premium paid',reward:'Large (stock → 0)'},
+    short_call:{name:'Short Call',view:'Bearish/Neutral — stock stays flat or falls',risk:'Unlimited if stock surges',reward:'Limited to premium received'},
+    short_put:{name:'Short Put',view:'Bullish/Neutral — stock stays flat or rises',risk:'Large if stock crashes',reward:'Limited to premium received'},
+    bull_spread:{name:'Bull Call Spread',view:'Mildly bullish — some upside expected',risk:'Net premium paid',reward:'K₂ − K₁ minus net premium'},
+    bear_spread:{name:'Bear Put Spread',view:'Mildly bearish — some downside expected',risk:'Net premium paid',reward:'K₂ − K₁ minus net premium'},
+    straddle:{name:'Long Straddle',view:'Expecting big move — direction unknown',risk:'Both premiums paid (2×)',reward:'Unlimited in either direction'},
+    strangle:{name:'Long Strangle',view:'Expecting big move — cheaper than straddle',risk:'Both premiums paid',reward:'Unlimited in either direction'}
+  }[strat];
+  document.getElementById('strategy-info').innerHTML=`
+  <div class="row"><div><div class="k">Strategy</div></div><span class="v">${info.name}</span></div>
+  <div class="row"><div><div class="k">Market View</div><div class="kdesc">When should you use this?</div></div><span class="v" style="font-size:11px;max-width:140px;text-align:right">${info.view}</span></div>
+  <div class="row"><div><div class="k">Max Risk</div><div class="kdesc">Worst case scenario</div></div><span class="v" style="color:var(--dn)">${info.risk}</span></div>
+  <div class="row"><div><div class="k">Max Reward</div><div class="kdesc">Best case scenario</div></div><span class="v" style="color:var(--up)">${info.reward}</span></div>
+  <div class="row"><div><div class="k">Max Profit at Expiry</div></div><span class="v" style="color:var(--up)">₹${maxP.toFixed(2)}</span></div>
+  <div class="row"><div><div class="k">Max Loss at Expiry</div></div><span class="v" style="color:var(--dn)">₹${minP.toFixed(2)}</span></div>
+  <div class="row"><div><div class="k">Breakeven Price(s)</div><div class="kdesc">Stock price where you neither profit nor lose</div></div><span class="v">${BEPs.length?BEPs.join(', '):'—'}</span></div>`;
+  const ctx=document.getElementById('payoffChart').getContext('2d');
+  if(payoffChart)payoffChart.destroy();
+  payoffChart=new Chart(ctx,{
+    type:'bar',
+    data:{labels:spots,datasets:[{label:'P&L at Expiry',data:payoffs,backgroundColor:payoffs.map(p=>p>=0?'#1D9E75':'#D85A30'),borderWidth:0,borderRadius:2}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>'P&L: ₹'+c.raw.toFixed(2)}}},scales:{x:{ticks:{maxTicksLimit:8,callback:v=>'₹'+spots[v]},grid:{display:false}},y:{ticks:{callback:v=>'₹'+v},grid:{color:'rgba(128,128,128,0.08)'}}}}
+  });
+}
+function updateArb(){
+  const S=+document.getElementById('aS').value,K=+document.getElementById('aK').value;
+  const C=+document.getElementById('aC').value,P=+document.getElementById('aP').value;
+  const r=+document.getElementById('aR').value/100,T_d=+document.getElementById('aT').value,T=T_d/365;
+  document.getElementById('aS-out').textContent='₹'+S;
+  document.getElementById('aK-out').textContent='₹'+K;
+  document.getElementById('aC-out').textContent='₹'+C.toFixed(1);
+  document.getElementById('aP-out').textContent='₹'+P.toFixed(1);
+  document.getElementById('aR-out').textContent=(r*100).toFixed(2)+'%';
+  document.getElementById('aT-out').textContent=T_d+' days';
+  const lhs=C-P,rhs=S-K*Math.exp(-r*T),diff=lhs-rhs;
+  document.getElementById('arb-lhs').textContent='₹'+lhs.toFixed(2);
+  document.getElementById('arb-rhs').textContent='₹'+rhs.toFixed(2);
+  const vBox=document.getElementById('arb-verdict-box');
+  const vText=document.getElementById('arb-verdict');
+  const vProfit=document.getElementById('arb-profit');
+  if(Math.abs(diff)<0.05){
+    vBox.style.background='#E1F5EE';vText.style.color='#0F6E56';
+    vText.textContent='Parity holds — no arbitrage available';
+    vProfit.textContent='Difference: ₹'+Math.abs(diff).toFixed(4)+' (within tolerance)';
+    document.getElementById('arb-strategy').textContent='Prices are fairly aligned. Try pushing the call price much higher or the put price much lower to create a mispricing.';
+  } else if(diff>0){
+    vBox.style.background='#FAECE7';vText.style.color='#993C1D';
+    vText.textContent='Call is overpriced — sell-call arbitrage available';
+    vProfit.textContent='Riskless profit per contract: ₹'+Math.abs(diff).toFixed(2);
+    document.getElementById('arb-strategy').innerHTML=`<b>Strategy (sell the overpriced call):</b><br><br>
+    1. Sell call → receive ₹${C}<br>
+    2. Buy put → pay ₹${P}<br>
+    3. Buy stock → pay ₹${S}<br>
+    4. Borrow ₹${(K*Math.exp(-r*T)).toFixed(2)} at ${(r*100).toFixed(1)}% risk-free<br><br>
+    <b>Instant riskless cashflow: ₹${Math.abs(diff).toFixed(2)}</b><br>
+    <span style="font-size:10px;font-style:italic">At expiry all positions cancel out perfectly regardless of stock price</span>`;
+  } else {
+    vBox.style.background='#FAECE7';vText.style.color='#993C1D';
+    vText.textContent='Put is overpriced — buy-call arbitrage available';
+    vProfit.textContent='Riskless profit per contract: ₹'+Math.abs(diff).toFixed(2);
+    document.getElementById('arb-strategy').innerHTML=`<b>Strategy (sell the overpriced put):</b><br><br>
+    1. Buy call → pay ₹${C}<br>
+    2. Sell put → receive ₹${P}<br>
+    3. Short stock → receive ₹${S}<br>
+    4. Lend ₹${(K*Math.exp(-r*T)).toFixed(2)} at ${(r*100).toFixed(1)}% risk-free<br><br>
+    <b>Instant riskless cashflow: ₹${Math.abs(diff).toFixed(2)}</b><br>
+    <span style="font-size:10px;font-style:italic">At expiry all positions cancel out perfectly regardless of stock price</span>`;
+  }
+  const disK=K*Math.exp(-r*T);
+  document.getElementById('bounds-check').innerHTML=`
+  <div class="row"><div><div class="k">Call ≥ max(S − Ke^−rT, 0)</div><div class="kdesc">Call can't be worth less than its immediate exercise value</div></div><span class="v" style="color:${C>=Math.max(0,S-disK)?'var(--up)':'var(--dn)'}">${C>=Math.max(0,S-disK)?'✓ OK':'✗ Violated'}</span></div>
+  <div class="row"><div><div class="k">Call ≤ S (upper bound)</div><div class="kdesc">A call can never be worth more than the stock itself</div></div><span class="v" style="color:${C<=S?'var(--up)':'var(--dn)'}">${C<=S?'✓ OK':'✗ Violated'}</span></div>
+  <div class="row"><div><div class="k">Put ≥ max(Ke^−rT − S, 0)</div><div class="kdesc">Put can't be worth less than its immediate exercise value</div></div><span class="v" style="color:${P>=Math.max(0,disK-S)?'var(--up)':'var(--dn)'}">${P>=Math.max(0,disK-S)?'✓ OK':'✗ Violated'}</span></div>
+  <div class="row"><div><div class="k">Put ≤ Ke^−rT (upper bound)</div><div class="kdesc">Put payoff is capped at strike — can't be worth more than discounted strike</div></div><span class="v" style="color:${P<=disK?'var(--up)':'var(--dn)'}">${P<=disK?'✓ OK':'✗ Violated'}</span></div>`;
+}
+updateOptions();updateFutures();updateArb();setTimeout(updatePayoff,300);
+</script>
