@@ -1,4 +1,14 @@
-
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stock Options Analyzer — Divyam Nandwani</title>
+<meta name="description" content="Interactive Black-Scholes option pricer with Greeks, futures fair value, payoff diagrams and a put-call parity arbitrage check.">
+<meta property="og:title" content="Stock Options Analyzer — Divyam Nandwani">
+<meta property="og:description" content="Interactive Black-Scholes option pricer with Greeks, futures fair value, payoff diagrams and a put-call parity arbitrage check.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://divyamnandwani.github.io/stock-options-analyser/stock_options_analyzer_v2.html">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=DM+Sans:ital,wght@0,400;0,500;1,400&display=swap');
 *{box-sizing:border-box;margin:0;padding:0}
@@ -56,8 +66,13 @@ select{font-size:12px;padding:5px 8px;border-radius:var(--border-radius-md);bord
 .legend .dot{width:8px;height:8px;border-radius:2px}
 .info-pill{display:inline-flex;align-items:center;gap:5px;background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:20px;padding:3px 10px;font-size:10px;color:var(--color-text-secondary);margin:2px}
 .section-head{font-size:13px;font-weight:500;color:var(--color-text-primary);margin-bottom:8px}
+:root{--color-background-primary:#fff;--color-background-secondary:#f3f4f3;--color-border-secondary:#ccc;--color-border-tertiary:#e2e2e2;--color-text-primary:#1a1a1a;--color-text-secondary:#666;--border-radius-md:8px;--border-radius-lg:12px}
+body{background:#fafafa;color:#1a1a1a;padding:1rem}
+.wrap{max-width:1100px;margin:0 auto}
+@media(max-width:700px){.grid2{grid-template-columns:minmax(0,1fr)}.greek-grid{grid-template-columns:repeat(2,1fr)}.tabs{flex-wrap:wrap}}
 </style>
-
+</head>
+<body>
 <div class="wrap">
 <div style="font-size:11px;color:var(--color-text-secondary,#888);text-align:right;margin-bottom:8px">Built by Divyam Nandwani</div>
 <div class="tabs">
@@ -135,7 +150,6 @@ select{font-size:12px;padding:5px 8px;border-radius:var(--border-radius-md);bord
     </div>
     <div id="bs-steps"></div>
   </div>
-  <button class="sendbtn" onclick="sendPrompt('Explain delta hedging using the current option parameters')">Explain delta hedging ↗</button>
 </div>
 
 <!-- FUTURES & FORWARDS -->
@@ -171,7 +185,7 @@ select{font-size:12px;padding:5px 8px;border-radius:var(--border-radius-md);bord
       <div class="card">
         <div class="sect">Fair Forward/Futures Price</div>
         <div style="text-align:center;padding:.75rem 0 1rem">
-          <div style="font-size:11px;font-family:var(--fm);color:var(--color-text-secondary);margin-bottom:4px">F = S₀ · e^(r + u − q) · T</div>
+          <div style="font-size:11px;font-family:var(--fm);color:var(--color-text-secondary);margin-bottom:4px">F = S₀ · e^((r + u − q) · T)</div>
           <div style="font-size:30px;font-weight:500;font-family:var(--fm);color:var(--neu)" id="f-price">₹—</div>
           <div style="font-size:10px;color:var(--color-text-secondary);margin-top:4px">This is what the futures contract should theoretically trade at</div>
         </div>
@@ -193,7 +207,6 @@ select{font-size:12px;padding:5px 8px;border-radius:var(--border-radius-md);bord
       </div>
     </div>
   </div>
-  <button class="sendbtn" onclick="sendPrompt('Explain contango and normal backwardation with examples')">Explain contango vs backwardation ↗</button>
 </div>
 
 <!-- PAYOFF DIAGRAM -->
@@ -241,7 +254,6 @@ select{font-size:12px;padding:5px 8px;border-radius:var(--border-radius-md);bord
     <div class="legend"><span><span class="dot" style="background:#1D9E75"></span>Profit zone</span><span><span class="dot" style="background:#D85A30"></span>Loss zone</span></div>
     <div class="chart-wrap"><canvas id="payoffChart"></canvas></div>
   </div>
-  <button class="sendbtn" onclick="sendPrompt('What is the ideal market condition for a straddle strategy?')">When to use a straddle? ↗</button>
 </div>
 
 <!-- ARBITRAGE -->
@@ -307,7 +319,6 @@ select{font-size:12px;padding:5px 8px;border-radius:var(--border-radius-md);bord
       </div>
     </div>
   </div>
-  <button class="sendbtn" onclick="sendPrompt('Explain how to exploit a put-call parity violation step by step')">Exploit arbitrage walkthrough ↗</button>
 </div>
 </div>
 
@@ -511,3 +522,5 @@ function updateArb(){
 }
 updateOptions();updateFutures();updateArb();setTimeout(updatePayoff,300);
 </script>
+</body>
+</html>
